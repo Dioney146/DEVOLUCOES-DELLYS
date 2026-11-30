@@ -5,8 +5,8 @@ import Grafico from "../components/Grafico";
 import Tabela from "../components/Tabela";
 import { agoraManaus, dataISO, moeda, kg, num, txt } from "../lib/formato";
 
-const URL_CONTROLE = process.env.NEXT_PUBLIC_URL_CONTROLE || "https://controle-de-entregas-iota.vercel.app";
-const URL_TRANSF = process.env.NEXT_PUBLIC_URL_TRANSFERENCIAS || "https://reentregas-dellys.vercel.app";
+const URL_CONTROLE = process.env.NEXT_PUBLIC_URL_CONTROLE || "https://controle-entregas-dellys.netlify.app";
+const URL_TRANSF = process.env.NEXT_PUBLIC_URL_TRANSFERENCIAS || "https://reentregas-dellys.netlify.app";
 const NI = ["NÃO IDENTIFICADO", "NÃO IDENTIFICADA"];
 
 // colunas da aba Tabela (na ordem pedida)
@@ -105,9 +105,16 @@ function Painel({ usuario, aoSair }) {
   useEffect(() => { const h = location.hash.slice(1); if (ABAS.some((a) => a.k === h)) setAbaEstado(h); }, []);
   const setAba = (k) => { setAbaEstado(k); history.replaceState(null, "", `#${k}`); };
 
+  const versao = useRef("");
   const carregar = useCallback(async (fresco = false) => {
     setAtualizando(true);
-    try { setDados(await api(`/api/dados${fresco ? "?fresco=1" : ""}`)); setErro(""); }
+    try {
+      // só baixa tudo de novo quando os dados mudaram (o servidor compara a "versão")
+      const q = [fresco && "fresco=1", versao.current && `versao=${versao.current}`].filter(Boolean).join("&");
+      const j = await api(`/api/dados${q ? `?${q}` : ""}`);
+      if (!j.naoMudou) { setDados(j); versao.current = j.versao || ""; }
+      setErro("");
+    }
     catch (e) { if (e.status === 401) aoSair(); else setErro(e.message); }
     finally { setAtualizando(false); }
   }, [aoSair]);
