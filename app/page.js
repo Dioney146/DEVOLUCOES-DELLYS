@@ -215,7 +215,7 @@ function Painel({ usuario, aoSair }) {
         {erro && <div className="aviso erro">⚠️ {erro}</div>}
         {dados && !dados.retornoConectado && (
           <div className="aviso alerta">⚠️ {dados.retornoMotivo === "sem-variaveis"
-            ? "Retorno do Controle de Entregas não conectado: faltam as variáveis SUPABASE_URL e SUPABASE_ANON_KEY neste projeto da Vercel (depois de criar, faça Redeploy)."
+            ? "Retorno do Controle de Entregas não conectado: faltam as variáveis SUPABASE_URL e SUPABASE_ANON_KEY neste site do Netlify (depois de criar, faça um novo deploy)."
             : `Não consegui ler o Retorno do Controle de Entregas (${dados.retornoMotivo}). Confira se SUPABASE_URL e SUPABASE_ANON_KEY são os mesmos do Controle de Entregas.`} Por enquanto motorista e entregador vêm só da aba NOMES.</div>
         )}
 
