@@ -113,6 +113,7 @@ function Painel({ usuario, aoSair }) {
       const q = [fresco && "fresco=1", versao.current && `versao=${versao.current}`].filter(Boolean).join("&");
       const j = await api(`/api/dados${q ? `?${q}` : ""}`);
       if (!j.naoMudou) { setDados(j); versao.current = j.versao || ""; }
+      else if (j.atualizadoEm) setDados((d) => (d ? { ...d, atualizadoEm: j.atualizadoEm } : d));
       setErro("");
     }
     catch (e) { if (e.status === 401) aoSair(); else setErro(e.message); }
@@ -120,7 +121,9 @@ function Painel({ usuario, aoSair }) {
   }, [aoSair]);
   useEffect(() => {
     carregar();
-    const t = setInterval(() => { if (!document.hidden) carregar(); }, 120000);
+    // a base de devoluções muda pouco: confere a cada 5 min, só com a aba visível
+    // (o botão "Atualizar" busca na hora)
+    const t = setInterval(() => { if (!document.hidden) carregar(); }, 300000);
     return () => clearInterval(t);
   }, [carregar]);
 

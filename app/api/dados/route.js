@@ -16,8 +16,10 @@ export async function GET(req) {
       const dentro = (s) => { const d = dataIso(s); return d && d >= de && d <= ate; };
       return Response.json({ linhas: (dados.linhas || []).filter((l) => dentro(l.dt_entrada) || dentro(l.dt_entrega) || dentro(l.dt_saida)) });
     }
-    const versao = versaoDe(dados);
-    if (u.get("versao") === versao) return Response.json({ naoMudou: true, versao });
+    // a versão ignora o horário da leitura (senão "mudava" toda vez e baixava tudo de novo)
+    const { atualizadoEm, ...semHora } = dados;
+    const versao = versaoDe(semHora);
+    if (u.get("versao") === versao) return Response.json({ naoMudou: true, versao, atualizadoEm });
     return Response.json({ ...dados, versao });
   } catch (e) {
     return Response.json({ erro: e.message }, { status: 500 });
