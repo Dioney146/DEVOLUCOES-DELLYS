@@ -219,7 +219,7 @@ function Painel({ usuario, aoSair }) {
         {dados && !dados.retornoConectado && (
           <div className="aviso alerta">⚠️ {dados.retornoMotivo === "sem-variaveis"
             ? "Retorno do Controle de Entregas não conectado: faltam as variáveis SUPABASE_URL e SUPABASE_ANON_KEY neste site do Netlify (depois de criar, faça um novo deploy)."
-            : `Não consegui ler o Retorno do Controle de Entregas (${dados.retornoMotivo}). Confira se SUPABASE_URL e SUPABASE_ANON_KEY são os mesmos do Controle de Entregas.`} Por enquanto motorista e entregador vêm só da aba NOMES.</div>
+            : `Não consegui ler o Retorno do Controle de Entregas (${dados.retornoMotivo}). Confira se SUPABASE_URL e SUPABASE_ANON_KEY são os mesmos do Controle de Entregas.`} Enquanto isso, motorista e entregador aparecem como "NÃO IDENTIFICADO".</div>
         )}
 
         {!dados ? (!erro && <div className="carregando">Carregando devoluções da planilha…</div>) : (
@@ -230,7 +230,7 @@ function Painel({ usuario, aoSair }) {
               <Kpi cor="#3b82f6" ico="⚖️" rot="Peso devolvido" val={kg(totPeso)} />
               <Kpi cor="#a78bfa" ico="🏪" rot="Clientes" val={num(clientes)} />
               <Kpi cor="#22c55e" ico="🧑‍✈️" rot="Com motorista/entregador" val={`${filtradas.length ? Math.round((identificadas / filtradas.length) * 100) : 0}%`}
-                sub={`${num(identificadas)} de ${num(filtradas.length)} pelo Retorno/Nomes`} />
+                sub={`${num(identificadas)} de ${num(filtradas.length)} pelo Controle de Entregas`} />
             </div>
 
             {aba === "tabela" ? (
